@@ -14,7 +14,7 @@ bool isemptyItem(adrCharacter c) {
 };
 
 adrCharacter createElemenCharacter(string &name) {
-    adrCharacter p = new elmCharacter;
+    adrCharacter p = new ElemenCharacter;
     p->name = name;
     p->prev = nullptr;
     p->next = nullptr;
@@ -22,5 +22,5 @@ adrCharacter createElemenCharacter(string &name) {
 }
 
 adrItem createElemenItem (string &name, string &type, int qty) {
-    
+
 }
