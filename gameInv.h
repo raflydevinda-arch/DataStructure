@@ -1,52 +1,51 @@
-#ifndef GAMEINV_H
-#define GAMEINV_H
+#ifndef INVENTORY_H
+#define INVENTORY_H
 
 #include <iostream>
 #include <string>
 using namespace std;
 
-typedef struct Character* adrCharacter;
-typedef struct Item* adrItem;
-struct Item {
+typedef struct ElemenCharacter* adrCharacter;
+typedef struct ElemenItem* adrItem;
+
+struct ElemenItem {
     string name;
     string type;
     int qty;
     adrItem next;
+    adrItem prev;
 };
 
-struct Character {
+struct ElemenCharacter {
     string name;
-    adrItem head;
+    adrItem firstItem;
+    adrItem lastItem;
     adrCharacter next;
+    adrCharacter prev;
 };
 
-
-struct CharacterList {
+struct ListCharacter {
     adrCharacter first;
     adrCharacter last;
 };
 
-adrCharacter createCharacter(string& name);
-adrItem createItem(string name, string& type, int qty);
+void createListCharacter(ListCharacter &L);
+bool isEmptyCharacter(ListCharacter L);
+bool isEmptyItem(adrCharacter C);
 
-void addCharacter(CharacterList List, string& name);
-adrCharacter findCharacter(string& name);
-void deleteCharacter(CharacterList List, const string& name);
-//delete const
-void addItem(const string& charName, const string& itemName, const string& type, int qty);
-void deleteItem(const string& charName, const string& itemName);
-adrItem findItem(adrCharacter c, const string& itemName);
-void SortByQuant();
+adrCharacter createElemenCharacter(string &name);
+adrItem createElemenItem(string &name, string &type, int qty);
 
-void showAll();
-void showCharacter(const string& name);
-void searchItemAll(const string& itemName);
+void addCharacter(ListCharacter &L, adrCharacter P);
+void addItem(adrCharacter C, adrItem P);
 
-void useItem(const string& charName, const string& itemName);
-void moveItem(const string& fromChar, const string& toChar, const string& itemName);
-int countItems(Character* c);
+adrCharacter searchCharacter(ListCharacter L, string &name);
+adrItem searchItem(adrCharacter C, string &name);
 
-void freeItems(Item*& head);
-void freeAll();
+void deleteItem(adrCharacter C, string &name);
+void deleteCharacter(ListCharacter &L, string &name);
+
+void displayList(ListCharacter L);
+int countItems(adrCharacter C);
 
 #endif
