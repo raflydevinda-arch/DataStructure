@@ -9,18 +9,37 @@ int main(){
    adrItem I;
 
    //addCharacter
-   charName = "Viktor";
+   charName = "Hunter Yura";
    C = createElemenCharacter(charName);
    addCharacter(L, C);
 
-   //add item to viktor
-   itemName = "zhonya's hourglass";
-   itemType = "legendaryItem";
+   //add item to Hunter Yura
+   itemName = "Nagakiba";
+   itemType = "Katana";
    I = createElemenItem(itemName, itemType, 1);
    addItem(C, I);
 
-   itemName = "biscuit of everlasting will";
-   itemType = "consumable";
-   I = createElemenItem(itemName, itemType, 3);
+   itemName = "Winged Sword insignia";
+   itemType = "Talisman";
+   I = createElemenItem(itemName, itemType, 1);
    addItem(C, I);
+   
+   //new CHaracter 
+   charName = "Sorcerer sellen";
+   C = createElemenCharacter(charName);
+   addCharacter(L, C);
+
+   itemName = "GlintStone Kris";
+   itemType = "magic dagger";
+   I = createElemenItem(itemName, itemType, 1);
+   addItem(C, I);
+
+   charName = "Messmer The Impaler";
+   C = createElemenCharacter(charName);
+   addCharacter(L, C);
+
+   itemName = "Spear of the Impaler";
+   itemType = "Spear";
+   I = createElemenItem(itemName, itemType, 1);
+   addItem(C,I);
 };

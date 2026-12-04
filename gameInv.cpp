@@ -4,11 +4,11 @@ void createListCharacter(ListCharacter &L){
     L.first == NULL;
     L.last == NULL;
 };
-
-bool isEmptyCharacter(ListCharacter L) {
+//check header to fix parameter 
+bool isEmptyCharacter(adrCharacter L) {
     return (L.first == NULL && L.last == NULL);
 };
-
+//check header to fix parameter
 bool isemptyItem(adrCharacter c) {
     return (c.next == NULL && c.prev == NULL);
 };
