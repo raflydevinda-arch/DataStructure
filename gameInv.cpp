@@ -22,5 +22,10 @@ adrCharacter createElemenCharacter(string &name) {
 }
 
 adrItem createElemenItem (string &name, string &type, int qty) {
-
+    adrItem p = new ElemenItem;
+    p->name = name;
+    p->type = type;
+    p->qty = qty;
+    p->next = nullptr;
+    return p;
 }
